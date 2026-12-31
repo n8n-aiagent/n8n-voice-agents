@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Agent Demos | n8n AI Agent</title>
+<meta name="description" content="Try the n8n AI Agent voice agent demos for clinics and financial advisory firms. Sign in with a one-time email code to unlock the demo links.">
+<style>
+:root{--navy:#0f2a4a;--navy-2:#163a63;--ink:#1c2733;--muted:#5b6b7c;--line:#d9e1ea;--bg:#f6f8fa;--ok:#137547;--warn:#9a5b00;--err:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:var(--navy-2)}
+.topbar{border-bottom:1px solid var(--line);background:#fff}
+.topbar-inner{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:700;font-size:18px}
+.brand-mark{background:var(--navy);color:#fff;border-radius:6px;padding:3px 8px;font-size:14px;letter-spacing:.02em}
+.topnav{display:flex;gap:20px;font-size:15px}.topnav a{text-decoration:none;color:var(--ink)}.topnav a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:44px 0 8px}.hero h1{margin:0 0 10px;font-size:34px;line-height:1.2;color:var(--navy)}
+.hero p{margin:0;max-width:720px;color:var(--muted);font-size:17px}
+.session-bar{display:none;margin:22px 0 0;border:1px solid #bcd8c6;background:#f0f7f2;border-radius:8px;padding:12px 16px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.session-bar.on{display:flex}.session-bar button{background:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer;font-size:14px;background:#fff}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:28px 0 18px}
+.search{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;padding-bottom:8px}
+.card{border:1px solid var(--line);border-radius:12px;padding:24px;background:#fff;display:flex;flex-direction:column}
+.card .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-2);border:1px solid var(--line);border-radius:4px;padding:2px 8px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:22px;color:var(--navy)}
+.card .biz{margin:0 0 14px;color:var(--muted);font-size:15px}
+.card h3{margin:14px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.card ul{margin:0;padding-left:18px}.card li{margin:3px 0}
+.options{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;display:grid;gap:10px}
+.option{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.option .label{font-weight:600}.option .value{color:var(--muted);text-align:right}
+.option .value strong{color:var(--ink)}
+.card .actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;border-radius:8px;padding:11px 18px;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--navy)}
+.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:var(--navy-2)}
+.btn-ghost{background:#fff;color:var(--navy)}
+.btn[disabled],.btn.locked{opacity:.55;cursor:not-allowed}
+.lock-note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.empty{display:none;border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
+.note{border:1px solid var(--line);border-left:4px solid var(--navy);background:var(--bg);border-radius:8px;padding:16px 18px;margin:26px 0}
+.note p{margin:0}.note p+p{margin-top:8px}
+.login{border:1px solid var(--line);border-radius:12px;padding:26px;margin:10px 0 44px;background:#fff}
+.login h2{margin:0 0 6px;color:var(--navy);font-size:24px}.login .sub{margin:0 0 18px;color:var(--muted)}
+.field{margin-bottom:14px}.field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.field input,.field select{width:100%;max-width:460px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);max-width:620px;margin:6px 0 16px}
+.consent input{margin-top:3px}
+.otp-row{display:none;gap:10px;flex-wrap:wrap;align-items:end}
+.otp-row.on{display:flex}
+.otp-row .field{margin:0}.otp-row input{letter-spacing:.35em;font-size:18px;text-align:center;max-width:200px}
+.status{display:none;margin-top:16px;border-radius:8px;padding:12px 14px;font-size:15px}
+.status.on{display:block}.status.ok{background:#f0f7f2;border:1px solid #bcd8c6;color:var(--ok)}
+.status.err{background:#fdf1f0;border:1px solid #f0c6c2;color:var(--err)}
+.status.info{background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:14px}
+@media(max-width:640px){.hero h1{font-size:28px}.topnav{gap:14px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./"><span class="brand-mark">n8n</span> AI Agent</a>
+    <nav class="topnav">
+      <a href="#demos">Demos</a>
+      <a href="#login">Sign in</a>
+      <a href="mailto:contact@n8naiagent.org">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>n8n AI Agent Voice Agent Demos</h1>
+    <p>Live voice agent demos built with n8n. Browse the directory, sign in with a one-time code sent to your email, then open a demo and talk to the agent in your browser or by phone where available.</p>
+  </section>
+
+  <div class="session-bar" id="sessionBar">
+    <span>Signed in as <strong id="sessionEmail"></strong>. Demo links are unlocked.</span>
+    <button type="button" id="signOut">Sign out</button>
+  </div>
+
+  <div class="toolbar" id="demos">
+    <input class="search" id="search" type="search" placeholder="Search demos, industries or use cases" aria-label="Search demos">
+    <div class="filters" role="group" aria-label="Filter demos">
+      <button class="chip" data-filter="all" aria-pressed="true">All demos</button>
+      <button class="chip" data-filter="healthcare" aria-pressed="false">Healthcare</button>
+      <button class="chip" data-filter="financial" aria-pressed="false">Financial</button>
+      <button class="chip" data-filter="browser" aria-pressed="false">Browser call</button>
+      <button class="chip" data-filter="phone" aria-pressed="false">Phone call</button>
+    </div>
+  </div>
+
+  <section class="grid" id="grid">
+    <article class="card" data-tags="healthcare browser phone" data-search="riley clinic dental wellness partners sarah mitchell appointment booking reschedule cancel reminders healthcare">
+      <div><span class="tag">Healthcare</span></div>
+      <h2>Riley — Clinic Voice Agent</h2>
+      <p class="biz">Wellness Partners Dental Clinic · Dr. Sarah Mitchell</p>
+      <p>Riley answers patient calls, handles appointment requests and answers common clinic questions, then logs everything in n8n for the front desk.</p>
+      <h3>Use cases</h3>
+      <ul>
+        <li>Book, reschedule or cancel dental appointments</li>
+        <li>Appointment reminders and confirmations</li>
+        <li>Opening hours, location and insurance questions</li>
+        <li>Callback requests for the clinic team</li>
+      </ul>
+      <div class="options">
+        <div class="option"><span class="label">Browser call</span><span class="value">Available on the demo page</span></div>
+        <div class="option"><span class="label">Phone call</span><span class="value">Call <strong>+1 531 776 4029</strong></span></div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary demo-link locked" href="https://n8n-aiagent.github.io/n8n-clinic-voice-demo/" data-demo="Clinic demo (Riley)">View demo</a>
+        <a class="btn btn-ghost demo-link locked" href="tel:+15317764029" data-demo="Clinic phone call">Call Riley</a>
+      </div>
+      <p class="lock-note">Sign in below to unlock the demo links.</p>
+    </article>
+
+    <article class="card" data-tags="financial browser" data-search="avery financial wealth advisory northbridge michael carter consultation scheduling finance">
+      <div><span class="tag">Financial services</span></div>
+      <h2>Avery — Financial Voice Agent</h2>
+      <p class="biz">Northbridge Wealth Advisory · Michael Carter</p>
+      <p>Avery speaks with prospective clients, answers questions about advisory services and books consultation calls, with every conversation recorded in n8n.</p>
+      <h3>Use cases</h3>
+      <ul>
+        <li>Schedule an initial consultation</li>
+        <li>Reschedule or cancel an existing meeting</li>
+        <li>Questions about services and what to prepare</li>
+        <li>Callback requests for an adviser</li>
+      </ul>
+      <div class="options">
+        <div class="option"><span class="label">Browser call</span><span class="value">Available on the demo page</span></div>
+        <div class="option"><span class="label">Phone call</span><span class="value">Not available yet — browser only</span></div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary demo-link locked" href="https://n8n-aiagent.github.io/n8n-financial-voice-demo/" data-demo="Financial demo (Avery)">View demo</a>
+      </div>
+      <p class="lock-note">Sign in below to unlock the demo links.</p>
+    </article>
+  </section>
+  <div class="empty" id="empty">No demos match your search. Try a different keyword or filter.</div>
+
+  <div class="note">
+    <p><strong>One Talk demo at a time.</strong> Each demo opens on its own page. Please keep only one Talk demo active at a time — end the call and close that tab before opening the other demo, so the agents do not run at the same time.</p>
+    <p>This directory page has no embedded voice widgets. Nothing connects to an agent until you open a demo page and start a call there.</p>
+  </div>
+
+  <section class="login" id="login">
+    <h2>Sign in to view the demos</h2>
+    <p class="sub">Enter your email and we will send you a 6-digit one-time code. The code expires after 10 minutes. No password needed.</p>
+    <form id="requestForm" novalidate>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+      </div>
+      <div class="field">
+        <label for="interest">Which demo are you interested in?</label>
+        <select id="interest">
+          <option value="general">Both / not sure yet</option>
+          <option value="clinic">Clinic — Riley</option>
+          <option value="financial">Financial — Avery</option>
+        </select>
+      </div>
+      <label class="consent"><input type="checkbox" id="consent"> <span>I agree to receive the sign-in code and occasional follow-up about these demos from n8n AI Agent. I can opt out at any time.</span></label>
+      <button class="btn btn-primary" type="submit" id="sendBtn">Send sign-in code</button>
+    </form>
+    <form id="verifyForm" class="otp-row" novalidate>
+      <div class="field">
+        <label for="otp">6-digit code from your email</label>
+        <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+      </div>
+      <button class="btn btn-primary" type="submit" id="verifyBtn">Verify and unlock demos</button>
+      <button class="btn btn-ghost" type="button" id="resendBtn">Resend code</button>
+    </form>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">n8n AI Agent · Voice agent demos · Questions: <a href="mailto:contact@n8naiagent.org">contact@n8naiagent.org</a></div>
+</footer>
+<script>
+(function(){
+  var REQUEST_URL='https://installer.n8naiagent.org/webhook/voice-agents-otp-request';
+  var VERIFY_URL='https://installer.n8naiagent.org/webhook/voice-agents-otp-verify';
+  var SESSION_KEY='va_demo_session';
+  var SESSION_DAYS=7;
+  var statusEl=document.getElementById('status');
+  var emailEl=document.getElementById('email');
+  var interestEl=document.getElementById('interest');
+  var consentEl=document.getElementById('consent');
+  var otpEl=document.getElementById('otp');
+  var resendBtn=document.getElementById('resendBtn');
+  var resendTimer=null;
+  function setStatus(msg,kind){statusEl.textContent=msg;statusEl.className='status on '+(kind||'info');}
+  function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);}
+  function getSession(){
+    try{var s=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
+      if(s&&s.email&&s.token&&(Date.now()-s.ts)<SESSION_DAYS*864e5)return s;}catch(e){}
+    return null;
+  }
+  function applySession(){
+    var s=getSession();
+    document.getElementById('sessionBar').classList.toggle('on',!!s);
+    if(s)document.getElementById('sessionEmail').textContent=s.email;
+    document.querySelectorAll('.demo-link').forEach(function(a){
+      a.classList.toggle('locked',!s);
+      if(s&&a.href.indexOf('http')===0){a.target='_blank';a.rel='noopener';}
+    });
+    document.querySelectorAll('.lock-note').forEach(function(p){p.style.display=s?'none':'';});
+    document.getElementById('login').style.display=s?'none':'';
+  }
+  document.querySelectorAll('.demo-link').forEach(function(a){
+    a.addEventListener('click',function(ev){
+      if(!getSession()){ev.preventDefault();
+        setStatus('Please sign in with your email first — the demo links unlock after you enter the code we send you.','info');
+        document.getElementById('login').scrollIntoView({behavior:'smooth'});emailEl.focus();}
+    });
+  });
+  document.getElementById('signOut').addEventListener('click',function(){
+    localStorage.removeItem(SESSION_KEY);applySession();setStatus('You have signed out.','info');
+  });
+  function startResendCooldown(){
+    var left=60;resendBtn.disabled=true;resendBtn.textContent='Resend code ('+left+'s)';
+    clearInterval(resendTimer);
+    resendTimer=setInterval(function(){left--;
+      if(left<=0){clearInterval(resendTimer);resendBtn.disabled=false;resendBtn.textContent='Resend code';}
+      else resendBtn.textContent='Resend code ('+left+'s)';},1000);
+  }
+  function post(url,payload){
+    return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().catch(function(){return{};}).then(function(d){return{status:r.status,data:d};});});
+  }
+  function requestCode(){
+    var email=emailEl.value.trim().toLowerCase();
+    if(!validEmail(email)){setStatus('Please enter a valid email address.','err');emailEl.focus();return Promise.resolve();}
+    if(!consentEl.checked){setStatus('Please tick the consent box so we can email you the sign-in code.','err');return Promise.resolve();}
+    var btn=document.getElementById('sendBtn');btn.disabled=true;btn.textContent='Sending…';
+    return post(REQUEST_URL,{email:email,agent_interest:interestEl.value,consent:true})
+      .then(function(res){
+        if(res.status>=200&&res.status<300&&res.data.ok){
+          document.getElementById('verifyForm').classList.add('on');
+          setStatus('We sent a 6-digit code to '+email+'. It expires in 10 minutes. Check your inbox (and spam folder).','ok');
+          startResendCooldown();otpEl.focus();
+        }else{
+          setStatus(res.data.message||'We could not send the code. Please wait a minute and try again.','err');
+        }
+      })
+      .catch(function(){setStatus('Network error. Please check your connection and try again.','err');})
+      .then(function(){btn.disabled=false;btn.textContent='Send sign-in code';});
+  }
+  document.getElementById('requestForm').addEventListener('submit',function(ev){ev.preventDefault();requestCode();});
+  resendBtn.addEventListener('click',function(){requestCode();});
+  document.getElementById('verifyForm').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var email=emailEl.value.trim().toLowerCase();
+    var code=otpEl.value.trim();
+    if(!/^\d{6}$/.test(code)){setStatus('Enter the 6-digit code from your email.','err');otpEl.focus();return;}
+    var btn=document.getElementById('verifyBtn');btn.disabled=true;btn.textContent='Verifying…';
+    post(VERIFY_URL,{email:email,otp:code})
+      .then(function(res){
+        if(res.status>=200&&res.status<300&&res.data.ok&&res.data.sessionToken){
+          localStorage.setItem(SESSION_KEY,JSON.stringify({email:email,token:res.data.sessionToken,ts:Date.now()}));
+          applySession();
+          document.getElementById('demos').scrollIntoView({behavior:'smooth'});
+        }else{
+          setStatus(res.data.message||'That code is not correct or has expired. Please check it and try again.','err');
+        }
+      })
+      .catch(function(){setStatus('Network error. Please check your connection and try again.','err');})
+      .then(function(){btn.disabled=false;btn.textContent='Verify and unlock demos';});
+  });
+  var searchEl=document.getElementById('search');var activeFilter='all';
+  function applyFilter(){
+    var q=searchEl.value.trim().toLowerCase();var visible=0;
+    document.querySelectorAll('.card').forEach(function(card){
+      var tags=card.getAttribute('data-tags').split(' ');
+      var matchFilter=activeFilter==='all'||tags.indexOf(activeFilter)>=0;
+      var matchSearch=!q||card.getAttribute('data-search').indexOf(q)>=0||card.textContent.toLowerCase().indexOf(q)>=0;
+      var show=matchFilter&&matchSearch;card.style.display=show?'':'none';if(show)visible++;
+    });
+    document.getElementById('empty').style.display=visible?'none':'block';
+  }
+  searchEl.addEventListener('input',applyFilter);
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');activeFilter=chip.getAttribute('data-filter');applyFilter();
+    });
+  });
+  applySession();
+})();
+</script>
+</body>
+</html>
