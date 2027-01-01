@@ -1,0 +1,54 @@
+{
+  "name": "voice-demos",
+  "customizations": {
+    "codespaces": {
+      "repositories": {
+        "n8n-aiagent/n8n-clinic-voice-demo": {
+          "permissions": {
+            "contents": "write"
+          }
+        },
+        "n8n-aiagent/n8n-law-firm-voice-demo": {
+          "permissions": {
+            "contents": "write"
+          }
+        },
+        "n8n-aiagent/n8n-restaurant-voice-demo": {
+          "permissions": {
+            "contents": "write"
+          }
+        },
+        "n8n-aiagent/n8n-salon-voice-demo": {
+          "permissions": {
+            "contents": "write"
+          }
+        },
+        "n8n-aiagent/n8n-med-spa-voice-demo": {
+          "permissions": {
+            "contents": "write"
+          }
+        },
+        "n8n-aiagent/n8n-home-services-voice-demo": {
+          "permissions": {
+            "contents": "write"
+          }
+        },
+        "n8n-aiagent/n8n-insurance-voice-demo": {
+          "permissions": {
+            "contents": "write"
+          }
+        },
+        "n8n-aiagent/n8n-real-estate-voice-demo": {
+          "permissions": {
+            "contents": "write"
+          }
+        },
+        "n8n-aiagent/n8n-financial-voice-demo": {
+          "permissions": {
+            "contents": "write"
+          }
+        }
+      }
+    }
+  }
+}
