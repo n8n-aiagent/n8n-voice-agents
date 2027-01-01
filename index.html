@@ -183,7 +183,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);f
   var REQUEST_URL='https://installer.n8naiagent.org/webhook/voice-agents-otp-request';
   var VERIFY_URL='https://installer.n8naiagent.org/webhook/voice-agents-otp-verify';
   var SESSION_KEY='va_demo_session';
-  var SESSION_DAYS=7;
+  var SESSION_DAYS=7;   var SESSION_URL='https://installer.n8naiagent.org/webhook/voice-agents-verify-session';   var returnPath=new URLSearchParams(location.search).get('return')||'';   if(!/^\/n8n-(clinic|financial|real-estate|insurance|med-spa|restaurant|salon|home-services|law-firm)-voice-demo\/$/.test(returnPath))returnPath='';
   var statusEl=document.getElementById('status');
   var emailEl=document.getElementById('email');
   var interestEl=document.getElementById('interest');
@@ -261,7 +261,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);f
         if(res.status>=200&&res.status<300&&res.data.ok&&res.data.sessionToken){
           localStorage.setItem(SESSION_KEY,JSON.stringify({email:email,token:res.data.sessionToken,ts:Date.now()}));
           applySession();
-          document.getElementById('demos').scrollIntoView({behavior:'smooth'});
+          if(returnPath){location.replace(returnPath);return;}document.getElementById('demos').scrollIntoView({behavior:'smooth'});
         }else{
           setStatus(res.data.message||'That code is not correct or has expired. Please check it and try again.','err');
         }
@@ -287,7 +287,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);f
       chip.setAttribute('aria-pressed','true');activeFilter=chip.getAttribute('data-filter');applyFilter();
     });
   });
-  applySession();
+  applySession();   if(returnPath&&getSession()){var s0=getSession();post(SESSION_URL,{email:s0.email,sessionToken:s0.token,action:'verify'}).then(function(res){if(res.data&&res.data.ok){location.replace(returnPath);}else if(res.data&&res.data.code==='rate_limited'){setStatus(res.data.message||'Daily limit reached. Please try again tomorrow.','err');}else{localStorage.removeItem(SESSION_KEY);applySession();setStatus('Your session expired. Sign in again to open that demo.','err');}}).catch(function(){setStatus('Could not verify your session. Please check your connection.','err');});}else if(returnPath){setStatus('Sign in to open that demo. One sign-in unlocks all demos.','err');}
 })();
 </script>
 </body>
