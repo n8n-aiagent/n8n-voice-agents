@@ -3,7 +3,7 @@
    token via the OTP workflow verify-session endpoint. Demo call starts are
    counted server-side (daily cap per email/IP). */
 (function () {
-  var KEY = 'va_session_v1';
+  var KEY = 'va_demo_session';
   var ENDPOINT = 'https://installer.n8naiagent.org/webhook/voice-agents-verify-session';
   var style = document.createElement('style');
   style.textContent = '#code,#unlock,#unlockBtn{display:none!important}';
@@ -22,11 +22,11 @@
   function post(action) {
     var s = session();
     return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: s.email, sessionToken: s.sessionToken, action: action, agent: location.pathname }) })
+      body: JSON.stringify({ email: s.email, sessionToken: s.token, action: action, agent: location.pathname }) })
       .then(function (r) { return r.json().catch(function () { return {}; }); });
   }
   var s = session();
-  if (!s || !s.email || !s.sessionToken || !s.expiresAt || Date.now() > s.expiresAt) { toLogin(); return; }
+  if (!s || !s.email || !s.token || !s.ts || Date.now() - s.ts > 7 * 864e5) { toLogin(); return; }
   var demoOkUntil = 0, lastStart = 0;
   document.addEventListener('click', function (ev) {
     var btn = ev.target.closest && ev.target.closest('#startBtn');
