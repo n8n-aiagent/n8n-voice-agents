@@ -47,9 +47,9 @@
       var iv = setInterval(function () {
         tidy();
         var b = document.getElementById('unlockBtn') || document.getElementById('unlock');
-        if (b) b.click();
+        if (b && !b.dataset.vaClicked) { b.dataset.vaClicked = '1'; b.click(); } document.querySelectorAll('#callPanel,.callPanel').forEach(function (p) { p.style.display = 'block'; }); var st = document.getElementById('startBtn'); if (st) st.disabled = false; document.querySelectorAll('#talkFab,#fab,#talkBtn,.talk-fab').forEach(function (f) { f.classList.add('show'); f.style.display = ''; }); if (/incorrect/i.test((document.getElementById('msg') || {}).textContent || '')) msg('');
         var start = document.getElementById('startBtn');
-        if ((start && !start.disabled) || ++tries > 10) clearInterval(iv);
+        if ((start && !start.disabled) || ++tries > 40) clearInterval(iv);
       }, 400);
     } else if (d && d.code === 'rate_limited') { tidy(); msg(d.message || 'Daily limit reached. Please try again tomorrow.'); }
     else toLogin();
